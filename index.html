@@ -8,146 +8,156 @@
 </head>
 <body>
   <header class="topbar">
-    <div>
-      <h1>Conversor Esperto</h1>
-      <p class="subtitle">Culinaria, medidas, temperatura, consumo, tamanhos e regra de tres</p>
+    <div class="topbar-inner">
+      <div class="brand-line">
+        <span class="signal-dot" aria-hidden="true"></span>
+        <h1>Conversor Esperto</h1>
+        <span class="model-code">CE-06 · REF. LOCAL</span>
+      </div>
+      <p class="subtitle">Culinária, medidas, temperatura, combustível, tamanhos e regra de três</p>
     </div>
   </header>
 
   <main class="container">
-    <section class="card">
-      <h2>Busca rapida em portugues</h2>
+    <section class="module">
+      <div class="module-head">
+        <h2>Busca rápida em português</h2>
+        <span class="module-tag">ENTRADA LIVRE</span>
+      </div>
       <form id="form-nl" class="nl-form">
-        <input type="text" id="nl-input" maxlength="120" placeholder="Ex.: 250g farinha em xicaras ou 380F em C ou 12 km/l em mpg" aria-label="Expressao de conversao">
+        <input type="text" id="nl-input" maxlength="120" placeholder="Ex.: 250g farinha em xícaras ou 380F em C ou 12 km/l em mpg" aria-label="Expressão de conversão">
         <button type="submit" class="btn btn-primary">Converter</button>
         <button type="button" id="btn-fav-nl" class="btn btn-secondary">Favoritar</button>
       </form>
-      <div id="nl-result" class="result-box" role="status" aria-live="polite">Digite uma conversao acima para ver o resultado.</div>
+      <div id="nl-result" class="readout" role="status" aria-live="polite">Digite uma conversão acima para ver o resultado.</div>
       <div class="examples">
-        <button type="button" class="chip" data-expr="250g farinha em xicaras">250g farinha em xicaras</button>
-        <button type="button" class="chip" data-expr="380F em C">380F em C</button>
-        <button type="button" class="chip" data-expr="2 xicaras acucar em g">2 xicaras acucar em g</button>
-        <button type="button" class="chip" data-expr="14 km/l em l/100km">14 km/l em l/100km</button>
-        <button type="button" class="chip" data-expr="1.80 m em ft">1.80 m em ft</button>
+        <button type="button" class="preset-key" data-expr="250g farinha em xícaras">250g farinha em xícaras</button>
+        <button type="button" class="preset-key" data-expr="380F em C">380F em C</button>
+        <button type="button" class="preset-key" data-expr="2 xícaras açúcar em g">2 xícaras açúcar em g</button>
+        <button type="button" class="preset-key" data-expr="14 km/l em l/100km">14 km/l em l/100km</button>
+        <button type="button" class="preset-key" data-expr="1.80 m em ft">1.80 m em ft</button>
       </div>
     </section>
 
-    <section class="card">
+    <section class="module module-tabs">
       <div class="tabs" role="tablist">
-        <button type="button" class="tab active" data-tab="culinaria" role="tab">Culinaria</button>
+        <button type="button" class="tab active" data-tab="culinaria" role="tab">Culinária</button>
         <button type="button" class="tab" data-tab="medidas" role="tab">Medidas</button>
         <button type="button" class="tab" data-tab="temp" role="tab">Temperatura</button>
-        <button type="button" class="tab" data-tab="consumo" role="tab">Combustivel</button>
+        <button type="button" class="tab" data-tab="consumo" role="tab">Combustível</button>
         <button type="button" class="tab" data-tab="tamanhos" role="tab">Tamanhos</button>
         <button type="button" class="tab" data-tab="regra3" role="tab">Regra de 3</button>
       </div>
 
-      <div id="panel-culinaria" class="tab-panel active">
-        <div class="grid-4">
-          <label>Quantidade <input type="number" id="cook-val" value="1" step="any"></label>
-          <label>Ingrediente <select id="cook-ing"></select></label>
-          <label>De <select id="cook-from"></select></label>
-          <label>Para <select id="cook-to"></select></label>
+      <div class="panel-body">
+        <div id="panel-culinaria" class="tab-panel active">
+          <div class="grid-4">
+            <label>Quantidade <input type="number" id="cook-val" value="1" step="any"></label>
+            <label>Ingrediente <select id="cook-ing"></select></label>
+            <label>De <select id="cook-from"></select></label>
+            <label>Para <select id="cook-to"></select></label>
+          </div>
+          <div id="cook-result" class="readout readout-lg"></div>
         </div>
-        <div id="cook-result" class="result-box"></div>
-      </div>
 
-      <div id="panel-medidas" class="tab-panel">
-        <div class="grid-4">
-          <label>Valor <input type="number" id="meas-val" value="100" step="any"></label>
-          <label>Categoria
-            <select id="meas-cat">
-              <option value="comprimento">Comprimento</option>
-              <option value="peso">Peso</option>
-              <option value="volume">Volume</option>
-            </select>
-          </label>
-          <label>De <select id="meas-from"></select></label>
-          <label>Para <select id="meas-to"></select></label>
+        <div id="panel-medidas" class="tab-panel">
+          <div class="grid-4">
+            <label>Valor <input type="number" id="meas-val" value="100" step="any"></label>
+            <label>Categoria
+              <select id="meas-cat">
+                <option value="comprimento">Comprimento</option>
+                <option value="peso">Peso</option>
+                <option value="volume">Volume</option>
+              </select>
+            </label>
+            <label>De <select id="meas-from"></select></label>
+            <label>Para <select id="meas-to"></select></label>
+          </div>
+          <div id="meas-result" class="readout readout-lg"></div>
         </div>
-        <div id="meas-result" class="result-box"></div>
-      </div>
 
-      <div id="panel-temp" class="tab-panel">
-        <div class="grid-3">
-          <label>Valor <input type="number" id="temp-val" value="25" step="any"></label>
-          <label>De
-            <select id="temp-from">
-              <option value="c">Celsius (°C)</option>
-              <option value="f">Fahrenheit (°F)</option>
-              <option value="k">Kelvin (K)</option>
-            </select>
-          </label>
-          <label>Para
-            <select id="temp-to">
-              <option value="f">Fahrenheit (°F)</option>
-              <option value="c">Celsius (°C)</option>
-              <option value="k">Kelvin (K)</option>
-            </select>
-          </label>
+        <div id="panel-temp" class="tab-panel">
+          <div class="grid-3">
+            <label>Valor <input type="number" id="temp-val" value="25" step="any"></label>
+            <label>De
+              <select id="temp-from">
+                <option value="c">Celsius (°C)</option>
+                <option value="f">Fahrenheit (°F)</option>
+                <option value="k">Kelvin (K)</option>
+              </select>
+            </label>
+            <label>Para
+              <select id="temp-to">
+                <option value="f">Fahrenheit (°F)</option>
+                <option value="c">Celsius (°C)</option>
+                <option value="k">Kelvin (K)</option>
+              </select>
+            </label>
+          </div>
+          <div id="temp-result" class="readout readout-lg"></div>
         </div>
-        <div id="temp-result" class="result-box"></div>
-      </div>
 
-      <div id="panel-consumo" class="tab-panel">
-        <div class="grid-3">
-          <label>Valor <input type="number" id="fuel-val" value="12" step="any"></label>
-          <label>De
-            <select id="fuel-from">
-              <option value="kml">km/l</option>
-              <option value="l100">l/100km</option>
-              <option value="mpg">mpg (US)</option>
-            </select>
-          </label>
-          <label>Para
-            <select id="fuel-to">
-              <option value="l100">l/100km</option>
-              <option value="kml">km/l</option>
-              <option value="mpg">mpg (US)</option>
-            </select>
-          </label>
+        <div id="panel-consumo" class="tab-panel">
+          <div class="grid-3">
+            <label>Valor <input type="number" id="fuel-val" value="12" step="any"></label>
+            <label>De
+              <select id="fuel-from">
+                <option value="kml">km/l</option>
+                <option value="l100">l/100km</option>
+                <option value="mpg">mpg (US)</option>
+              </select>
+            </label>
+            <label>Para
+              <select id="fuel-to">
+                <option value="l100">l/100km</option>
+                <option value="kml">km/l</option>
+                <option value="mpg">mpg (US)</option>
+              </select>
+            </label>
+          </div>
+          <div id="fuel-result" class="readout readout-lg"></div>
         </div>
-        <div id="fuel-result" class="result-box"></div>
-      </div>
 
-      <div id="panel-tamanhos" class="tab-panel">
-        <div class="grid-2">
-          <label>Tabela
-            <select id="size-cat">
-              <option value="calcado_br">Calcados (BR / US / EU)</option>
-              <option value="roupa_sup">Roupas superiores (BR / US / EU)</option>
-              <option value="calca_num">Calcas (BR / US / EU)</option>
-            </select>
-          </label>
+        <div id="panel-tamanhos" class="tab-panel">
+          <div class="grid-2">
+            <label>Tabela
+              <select id="size-cat">
+                <option value="calcado_br">Calçados (BR / US / EU)</option>
+                <option value="roupa_sup">Roupas superiores (BR / US / EU)</option>
+                <option value="calca_num">Calças (BR / US / EU)</option>
+              </select>
+            </label>
+          </div>
+          <table class="size-table">
+            <thead>
+              <tr><th>BR</th><th>US</th><th>EU</th></tr>
+            </thead>
+            <tbody id="size-tbody"></tbody>
+          </table>
         </div>
-        <table class="size-table">
-          <thead>
-            <tr><th>BR</th><th>US</th><th>EU</th></tr>
-          </thead>
-          <tbody id="size-tbody"></tbody>
-        </table>
-      </div>
 
-      <div id="panel-regra3" class="tab-panel">
-        <div class="grid-3">
-          <label>A <input type="number" id="r3-a" value="10" step="any"></label>
-          <label>esta para B <input type="number" id="r3-b" value="50" step="any"></label>
-          <label>assim como C <input type="number" id="r3-c" value="25" step="any"></label>
+        <div id="panel-regra3" class="tab-panel">
+          <div class="grid-3">
+            <label>A <input type="number" id="r3-a" value="10" step="any"></label>
+            <label>está para B <input type="number" id="r3-b" value="50" step="any"></label>
+            <label>assim como C <input type="number" id="r3-c" value="25" step="any"></label>
+          </div>
+          <div id="r3-result" class="readout readout-lg"></div>
         </div>
-        <div id="r3-result" class="result-box"></div>
       </div>
     </section>
 
     <section class="grid-2">
-      <div class="card">
-        <div class="section-head">
+      <div class="module">
+        <div class="module-head">
           <h2>Favoritos</h2>
+          <span class="module-tag">MEMÓRIA</span>
         </div>
         <ul id="fav-list" class="history-list"></ul>
       </div>
-      <div class="card">
-        <div class="section-head">
-          <h2>Historico recente</h2>
+      <div class="module">
+        <div class="module-head">
+          <h2>Histórico recente</h2>
           <button type="button" id="btn-clear-history" class="btn btn-secondary btn-small">Limpar</button>
         </div>
         <ul id="history-list" class="history-list"></ul>
