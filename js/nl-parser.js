@@ -43,7 +43,7 @@
     const text = normalizeText(raw).replace(",", ".");
     const m = text.match(/^(-?\d+(?:\.\d+)?)\s*([a-z/]+)(?:\s+(?:de\s+)?(.+?))?\s+(?:em|para|to)\s+([a-z/]+)$/);
     if (!m) {
-      return { ok: false, message: "Use o formato: 250g farinha em xicaras ou 380F em C." };
+      return { ok: false, message: "Use o formato: 250g farinha em xícaras ou 380F em C." };
     }
     const val = parseFloat(m[1]);
     const fromKey = UNIT_ALIASES[m[2]];
@@ -51,7 +51,7 @@
     const toKey = UNIT_ALIASES[m[4]];
 
     if (!fromKey || !toKey) {
-      return { ok: false, message: "Unidade nao reconhecida. Tente g, kg, ml, l, xicaras, C, F, m, ft ou km/l." };
+      return { ok: false, message: "Unidade não reconhecida. Tente g, kg, ml, l, xícaras, C, F, m, ft ou km/l." };
     }
 
     if (TEMP_UNITS.has(fromKey) && TEMP_UNITS.has(toKey)) {
@@ -72,7 +72,7 @@
     const ingId = findIngredient(middle);
     const out = window.UnitsLib.convertCooking(val, ingId, fromKey, toKey);
     if (out === null) {
-      return { ok: false, message: "Combinacao de unidades incompativel." };
+      return { ok: false, message: "Combinação de unidades incompatível." };
     }
     const ingObj = window.UnitsLib.INGREDIENTS.find(function (i) { return i.id === ingId; });
     return {
