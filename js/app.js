@@ -80,7 +80,7 @@
     const from = document.getElementById("cook-from").value;
     const to = document.getElementById("cook-to").value;
     const out = window.UnitsLib.convertCooking(val, ing, from, to);
-    document.getElementById("cook-result").textContent = out === null ? "Conversao invalida." : val + " " + from + " = " + out.toFixed(2) + " " + to;
+    document.getElementById("cook-result").textContent = out === null ? "Conversão inválida." : val + " " + from + " = " + out.toFixed(2) + " " + to;
   }
 
   function populateMeasureUnits() {
@@ -98,7 +98,7 @@
     const from = document.getElementById("meas-from").value;
     const to = document.getElementById("meas-to").value;
     const out = window.UnitsLib.convertMeasure(val, cat, from, to);
-    document.getElementById("meas-result").textContent = out === null ? "Conversao invalida." : val + " " + from + " = " + out.toFixed(4) + " " + to;
+    document.getElementById("meas-result").textContent = out === null ? "Conversão inválida." : val + " " + from + " = " + out.toFixed(4) + " " + to;
   }
 
   function updateTemp() {
@@ -175,7 +175,7 @@
       renderLists();
     });
 
-    document.querySelectorAll(".chip").forEach(function (btn) {
+    document.querySelectorAll(".preset-key").forEach(function (btn) {
       btn.addEventListener("click", function () {
         const expr = btn.getAttribute("data-expr");
         document.getElementById("nl-input").value = expr;
